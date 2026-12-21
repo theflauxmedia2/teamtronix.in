@@ -29,8 +29,10 @@ export default function PrivacyPage() {
       <p>We use those details to reply to enquiries, prepare quotations, and arrange installation or service. We do not sell the list.</p>
       <h2>How the form is delivered</h2>
       <p>
-        If a form endpoint is configured for this site, the enquiry is sent to that service. Otherwise the form opens your email app so you can send the message to {site.emails.join(" or ")} yourself.
+        The form opens WhatsApp with a prefilled message. You review and send the message yourself. Opening WhatsApp does not submit the message to Teamtronix.
       </p>
+      <h2>Analytics and advertising preferences</h2>
+      <p>With your permission, we use Google Analytics and Google Tag Manager to measure page visits and enquiry actions. If you also allow advertising measurement, Google advertising tags and the Meta Pixel may use cookies or similar identifiers to measure campaign performance. We do not send the quote form contents, customer contact details, or WhatsApp message text to these analytics events. You can change your choice at any time using Privacy preferences in the website footer.</p>
       <h2>How long we keep it</h2>
       <p>Enquiry records are kept for as long as needed to quote, supply, service, or meet a legal requirement, and then deleted or archived.</p>
       <h2>Your choices</h2>

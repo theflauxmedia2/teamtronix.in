@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { TrackingPreferencesButton } from "@/components/Analytics";
 import { areas } from "@/lib/areas";
 import { products } from "@/lib/products";
 import { projects } from "@/lib/projects";
@@ -92,6 +93,7 @@ export function Footer() {
           <div className="legal">
             <Link href="/privacy/">Privacy Policy</Link>
             <Link href="/terms/">Terms of Service</Link>
+            <TrackingPreferencesButton />
           </div>
         </div>
       </div>

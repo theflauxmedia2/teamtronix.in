@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { inquiryOptions } from "@/lib/products";
 import { site, whatsappHref } from "@/lib/site";
+import { trackEnquiry } from "@/lib/tracking";
 
 const SHOWS_KEY = "teamtronix-intent-shows";
 
@@ -158,6 +159,7 @@ export function ServiceIntent() {
       /* private mode */
     }
     const text = `Hello Teamtronix,\n\nI am interested in ${label}. I found you on the website and would like details and a quote.`;
+    trackEnquiry("service_request", "service_popup");
     window.location.href = whatsappHref(text);
   }
 

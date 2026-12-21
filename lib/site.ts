@@ -51,7 +51,8 @@ export const SITE = {
       closes: "20:00",
     },
   ],
-  ga4Id: "", // TODO(owner): GA4 Measurement ID, e.g. G-XXXXXXX
+  ga4Id: "G-L0DM86M4RN", // Configure in GTM only; do not load a second Google tag.
+  gtmId: "GTM-T2C7GX5S",
   metaPixelId: "1683368133571646",
   hasFrazerTownBranch: false, // TODO(owner): true only if a staffed Frazer Town shop still operates
   canProveFirstMoneyBack: false,

@@ -3817,3 +3817,37 @@ section[id],
   margin-top: 0.75rem;
   font-size: 0.9rem;
 }
+
+/* Consent controls: compact, accessible, and above the mobile contact bar. */
+.tracking-preferences {
+  position: fixed;
+  z-index: 4000;
+  right: 16px;
+  bottom: 16px;
+  width: min(420px, calc(100vw - 32px));
+  padding: 18px;
+  background: #fff;
+  color: #181818;
+  border: 1px solid #d4d4d4;
+  border-radius: 12px;
+  box-shadow: 0 8px 36px #0003;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tracking-preferences p { margin: 0 0 10px; }
+.tracking-preferences__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.tracking-preferences button {
+  border: 1px solid #555;
+  border-radius: 6px;
+  background: #fff;
+  color: #181818;
+  font: inherit;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+.tracking-preferences button:focus-visible,
+.tracking-preferences a:focus-visible,
+.tracking-preferences-link:focus-visible { outline: 2px solid #E31837; outline-offset: 3px; }
+.tracking-preferences a { color: #9b1126; text-decoration: underline; }
+.tracking-preferences-link { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; }
+@media (max-width: 768px) { .tracking-preferences { bottom: 76px; } }
