@@ -1,76 +1,142 @@
 "use client";
 
-import Script from "next/script";
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/site";
+import {
+  classifyContactLink, CONSENT_KEY, googleConsent, isConsent, pushDataLayer,
+  safePageLocation, safeReferrer, setTrackingConsent, trackEnquiry,
+  type TrackingConsent,
+} from "@/lib/tracking";
 
-declare global {
-  interface Window {
-    dataLayer?: unknown[];
-    gtag?: (...args: unknown[]) => void;
-  }
+const PREFERENCES_EVENT = "teamtronix:tracking-preferences";
+
+function productionHost() {
+  return ["teamtronix.in", "www.teamtronix.in"].includes(window.location.hostname);
 }
 
-function track(event: string, params: Record<string, string>) {
-  if (typeof window === "undefined" || !SITE.ga4Id || !window.gtag) return;
-  window.gtag("event", event, params);
+function startGoogleTagManager(consent: TrackingConsent) {
+  if (document.getElementById("teamtronix-gtm")) return;
+  googleConsent("default", "essential");
+  googleConsent("update", consent);
+  pushDataLayer({ "gtm.start": Date.now(), event: "gtm.js" });
+  if (!productionHost()) return;
+  const script = document.createElement("script");
+  script.id = "teamtronix-gtm";
+  script.async = true;
+  script.src = "https://www.googletagmanager.com/gtm.js?id=" + SITE.gtmId;
+  document.head.appendChild(script);
+}
+
+function startMetaPixel() {
+  if (!productionHost() || !SITE.metaPixelId || window.fbq) return;
+  // Existing Pixel initialization is preserved, but only after marketing opt-in.
+  const script = document.createElement("script");
+  script.id = "teamtronix-meta-pixel";
+  script.textContent = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${SITE.metaPixelId}');fbq('track','PageView');`;
+  document.head.appendChild(script);
 }
 
 export function Analytics() {
-  const id = SITE.ga4Id;
+  const path = usePathname();
+  const [consent, setConsent] = useState<TrackingConsent | null>(null);
+  const [showPreferences, setShowPreferences] = useState(false);
+  const lastPage = useRef("");
+  const initialized = useRef(false);
 
   useEffect(() => {
-    if (!id) return;
+    let saved: unknown = null;
+    try { saved = localStorage.getItem(CONSENT_KEY); } catch { /* storage unavailable */ }
+    if (isConsent(saved)) {
+      setTrackingConsent(saved);
+      setConsent(saved);
+    } else {
+      setShowPreferences(true);
+    }
+    const open = () => setShowPreferences(true);
+    window.addEventListener(PREFERENCES_EVENT, open);
+    return () => window.removeEventListener(PREFERENCES_EVENT, open);
+  }, []);
 
-    function onClick(event: MouseEvent) {
-      const target = event.target as HTMLElement | null;
-      const anchor = target?.closest?.("a") as HTMLAnchorElement | null;
-      if (!anchor?.href) return;
-
-      const href = anchor.href;
-      if (href.startsWith("tel:")) {
-        track("click_call", { number: href.replace("tel:", "") });
-        return;
-      }
-
-      if (href.includes("wa.me") || href.includes("whatsapp.com")) {
-        const page = window.location.pathname;
-        const numberMatch = href.match(/wa\.me\/(\d+)/);
-        const number = numberMatch?.[1] ?? "";
-        track("click_whatsapp", { number, page });
-        if (anchor.dataset.lead === "quote") {
-          track("generate_lead", { number, page });
-        }
-      }
+  useEffect(() => {
+    if (!consent || consent === "essential") return;
+    if (!initialized.current) {
+      startGoogleTagManager(consent);
+      if (consent === "all") startMetaPixel();
+      initialized.current = true;
     }
 
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
-  }, [id]);
+    if (!path || lastPage.current === path) return;
+    const previous = lastPage.current
+      ? window.location.origin + lastPage.current
+      : safeReferrer(document.referrer);
+    lastPage.current = path;
+    pushDataLayer({
+      event: "teamtronix_page_view",
+      page_path: path,
+      page_location: safePageLocation(window.location.href),
+      page_referrer: previous,
+      page_title: document.title,
+    });
+  }, [consent, path]);
 
-  const pixelId = SITE.metaPixelId;
+  useEffect(() => {
+    function onClick(event: MouseEvent) {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest("a");
+      // The validated quote form records its own event; never count the synthetic click twice.
+      if (!anchor || anchor.dataset.lead === "quote") return;
+      const name = classifyContactLink(anchor.href, window.location.pathname);
+      if (name) trackEnquiry(name, "link");
+    }
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
+  function choose(next: TrackingConsent) {
+    setTrackingConsent(next);
+    let stored = false;
+    try {
+      localStorage.setItem(CONSENT_KEY, next);
+      stored = true;
+    } catch { /* choice still applies to this page */ }
+    setShowPreferences(false);
+    // Reload on preference changes so already loaded ad/analytics scripts stop when revoked.
+    if (consent && consent !== next && initialized.current) {
+      googleConsent("update", next);
+      if (next !== "all") window.fbq?.("consent", "revoke");
+      if (stored) {
+        window.location.reload();
+        return;
+      }
+      if (next === "all") {
+        startMetaPixel();
+        window.fbq?.("consent", "grant");
+      }
+    }
+    setConsent(next);
+  }
+
+  if (!showPreferences) return null;
   return (
-    <>
-      {id && (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} strategy="afterInteractive" />
-          <Script id="ga4-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${id}');`}
-          </Script>
-        </>
-      )}
-      {/* Meta Pixel. WHY no route-change code: fbevents.js fires PageView on history pushState itself. */}
-      {pixelId && (
-        <>
-          <Script id="meta-pixel" strategy="afterInteractive">
-            {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${pixelId}');fbq('track','PageView');`}
-          </Script>
-          <noscript>
-            <img height="1" width="1" style={{ display: "none" }} alt="" src={`https://www.facebook.com/tr?id=${pixelId}&ev=PageView&noscript=1`} />
-          </noscript>
-        </>
-      )}
-    </>
+    <aside className="tracking-preferences" aria-label="Website privacy preferences">
+      <p><strong>Privacy preferences</strong></p>
+      <p>Choose whether we may measure website usage and advertising performance. Essential website features work without tracking.</p>
+      <div className="tracking-preferences__actions">
+        <button type="button" onClick={() => choose("essential")}>Essential only</button>
+        <button type="button" onClick={() => choose("analytics")}>Allow analytics</button>
+        <button type="button" onClick={() => choose("all")}>Allow analytics &amp; ads</button>
+      </div>
+      <a href="/privacy/">Privacy policy</a>
+    </aside>
+  );
+}
+
+export function TrackingPreferencesButton() {
+  return (
+    <button className="tracking-preferences-link" type="button" onClick={() => window.dispatchEvent(new Event(PREFERENCES_EVENT))}>
+      Privacy preferences
+    </button>
   );
 }

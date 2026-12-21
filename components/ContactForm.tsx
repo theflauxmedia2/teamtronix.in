@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { brandInquiryOptions } from "@/lib/brands";
 import { inquiryOptions } from "@/lib/products";
 import { whatsappHref } from "@/lib/site";
+import { trackEnquiry } from "@/lib/tracking";
 
 export function ContactForm() {
   const [preset, setPreset] = useState("");
@@ -54,6 +55,7 @@ export function ContactForm() {
     link.rel = "noopener noreferrer";
     link.dataset.lead = "quote";
     document.body.appendChild(link);
+    trackEnquiry("quote_request", "quote_form");
     link.click();
     link.remove();
     window.setTimeout(() => setOpening(false), 1500);
