@@ -48,9 +48,19 @@ export default async function ProductPage({ params }: Props) {
     imageSizes: posterSizes,
   });
 
-  const priceWa = whatsappHref(
-    `Hi Teamtronix, please share today's price for ${product.inquiryLabel} in Bangalore.`,
-  );
+  const quoteUrl = `/contact/?product=${encodeURIComponent(product.inquiry)}#quote`;
+  const isLift = slug === "lifton";
+  const isOnline = slug === "online-ups";
+  const quoteDetails = isLift
+    ? "Building area, number of floors, lift capacity and required trips during a power cut"
+    : isOnline
+      ? "Site area, equipment to back up and required backup time"
+      : null;
+  const priceWa = quoteDetails
+    ? whatsappHref(`Hi Teamtronix, please quote for ${product.inquiryLabel} in Bengaluru.\n${quoteDetails}: `)
+    : whatsappHref(
+        `Hi Teamtronix, please share today's price for ${product.inquiryLabel} in Bangalore.`,
+      );
   const relatedBrands = brandPages.filter((b) => seo.relatedBrandSlugs?.includes(b.slug));
 
   return (
@@ -81,8 +91,15 @@ export default async function ProductPage({ params }: Props) {
               {product.description.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-              <Link className="btn-primary" href="/contact/#quote">
-                Ask for pricing
+              {quoteDetails && (
+                <p>
+                  <strong>{isLift ? "7.5 kVA Lifton UPS from ₹1,35,000" : "Online UPS sizing and installation"}</strong>
+                  <br />
+                  One-year guarantee and on-site service across Bengaluru.
+                </p>
+              )}
+              <Link className="btn-primary" href={quoteUrl}>
+                {isLift ? "Get a lift UPS quote" : isOnline ? "Get an online UPS quote" : "Ask for pricing"}
                 <ArrowIcon />
               </Link>
             </div>
@@ -132,7 +149,9 @@ export default async function ProductPage({ params }: Props) {
             ) : (
               <p>
                 {/* TODO(owner): confirm ratings / kVA / Ah table */}
-                We size every {product.inquiryLabel.toLowerCase()} to your load — share your appliance list on WhatsApp.
+                {quoteDetails ? `For a sizing recommendation, share these details on WhatsApp: ${quoteDetails.toLowerCase()}.` : (
+                  <>We size every {product.inquiryLabel.toLowerCase()} to your load — share your appliance list on WhatsApp.</>
+                )}
               </p>
             )}
           </section>
@@ -145,7 +164,12 @@ export default async function ProductPage({ params }: Props) {
                 <li key={driver}>{driver}</li>
               ))}
             </ul>
-            {seo.priceFrom != null ? (
+            {isLift ? (
+              <p>
+                The 7.5 kVA Lifton UPS starts at ₹1,35,000. Ask for an itemised quote covering
+                batteries, installation and GST for your building.
+              </p>
+            ) : seo.priceFrom != null ? (
               <p>From ₹{seo.priceFrom.toLocaleString("en-IN")} — confirm today&apos;s figure on WhatsApp.</p>
             ) : (
               <p>We do not publish list prices here. Get today&apos;s price on WhatsApp.</p>
@@ -192,7 +216,7 @@ export default async function ProductPage({ params }: Props) {
           <section className="sheet-seo-block" aria-labelledby="areas-install-heading">
             <h2 id="areas-install-heading">Where we install in Bengaluru</h2>
             <p>
-              We supply and install across North Bengaluru from our R.T. Nagar office. Relevant local pages:
+              Our R.T. Nagar team serves all of Bengaluru, with a focus on North Bengaluru.
             </p>
             <ul>
               {seo.areaLinks.map((link) => (
@@ -210,6 +234,18 @@ export default async function ProductPage({ params }: Props) {
               our Bengaluru team. Details on the <Link href="/service/">service and AMC page</Link>.
             </p>
           </section>
+
+          {quoteDetails && (
+            <section className="sheet-seo-block" aria-labelledby="coverage-heading">
+              <h2 id="coverage-heading">What happens after the first year?</h2>
+              <p>
+                After the one-year guarantee, you can opt for an annual maintenance contract
+                at 10% of the product value. Ask our team about on-site coverage and exclusions
+                for your installation.
+              </p>
+              <Link href="/ups-amc-bangalore/">Explore UPS maintenance in Bengaluru</Link>
+            </section>
+          )}
 
           {relatedBrands.length > 0 ? (
             <section className="sheet-seo-block" aria-labelledby="related-brands-heading">
@@ -283,7 +319,7 @@ export default async function ProductPage({ params }: Props) {
                 </a>
               ))}
             </div>
-            <Link className="btn-primary" href="/contact/#quote">
+            <Link className="btn-primary" href={quoteUrl}>
               Request a quote
               <ArrowIcon />
             </Link>
