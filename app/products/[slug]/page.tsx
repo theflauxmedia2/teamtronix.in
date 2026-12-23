@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -13,6 +15,15 @@ import { pageMeta } from "@/lib/seo";
 import { site, whatsappHref } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
+
+const installations = [
+  { product: "online-ups", file: "ups-battery-installation.webp", width: 899, height: 1599,
+    caption: "UPS installation with a rack-mounted battery bank" },
+  { product: "inverter-batteries", file: "backup-battery-bank.webp", width: 1419, height: 1600,
+    caption: "Two-tier battery bank connected to a backup power unit" },
+  { product: "solar-street-lights", file: "solar-light-installation.webp", width: 1200, height: 1600,
+    caption: "Pole-mounted solar panel and outdoor light" },
+];
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -38,6 +49,9 @@ export default async function ProductPage({ params }: Props) {
   const seo = getProductSeo(slug);
   if (!product || !seo) notFound();
 
+  const installation = installations.find((photo) =>
+    photo.product === slug && existsSync(join(process.cwd(), "public", photo.file))
+  );
   const others = products.filter((item) => item.slug !== product.slug).slice(0, 3);
   const posterSrcSet = `${product.posterCard} 480w, ${product.poster} ${product.posterWidth}w`;
   const posterSizes = "(max-width: 860px) 92vw, 520px";
@@ -125,6 +139,23 @@ export default async function ProductPage({ params }: Props) {
               </li>
             ))}
           </ul>
+
+          {installation && (
+            <section className="sheet-seo-block" aria-labelledby="installation-photo">
+              <h2 id="installation-photo">Teamtronix installation</h2>
+              <figure style={{ margin: 0 }}>
+                <img
+                  src={`/${installation.file}`}
+                  alt={installation.caption}
+                  width={installation.width}
+                  height={installation.height}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ display: "block", width: "100%", maxWidth: 420, height: "auto", borderRadius: 12 }}
+                />
+              </figure>
+            </section>
+          )}
 
           <section className="sheet-seo-block" aria-labelledby="what-is-heading">
             <h2 id="what-is-heading">What is a {product.inquiryLabel} and who needs it</h2>
