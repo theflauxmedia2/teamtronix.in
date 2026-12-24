@@ -1,17 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { inquiryOptions } from "@/lib/products";
 import { site, whatsappHref } from "@/lib/site";
 import { trackEnquiry } from "@/lib/tracking";
 
 const SHOWS_KEY = "teamtronix-intent-shows";
-
-function waitForShow(shows: number) {
-  if (shows <= 0) return 10_000;
-  if (shows === 1) return 60_000;
-  return 5 * 60_000;
-}
 
 function readShows() {
   try {
@@ -20,6 +15,19 @@ function readShows() {
   } catch {
     return 0;
   }
+}
+
+function canShowOnHome() {
+  if (window.location.pathname !== "/" || window.location.hash) return false;
+  if (document.activeElement?.closest("form")) return false;
+
+  // A visitor who has reached the homepage enquiry form should not be interrupted.
+  const quoteForm = document.getElementById("contactForm");
+  if (quoteForm) {
+    const bounds = quoteForm.getBoundingClientRect();
+    if (bounds.top < window.innerHeight && bounds.bottom > 0) return false;
+  }
+  return true;
 }
 
 const hints: Record<string, string> = {
@@ -101,27 +109,37 @@ function Mark({ id }: { id: string }) {
 }
 
 export function ServiceIntent() {
+  const pathname = usePathname();
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
+  const shownThisMount = useRef(false);
   const [open, setOpen] = useState(false);
 
-  const dismiss = useCallback(() => {
-    try {
-      sessionStorage.setItem(SHOWS_KEY, String(readShows() + 1));
-    } catch {
-      /* private mode */
+  const dismiss = useCallback(() => setOpen(false), []);
+
+  useEffect(() => {
+    // Product, local SEO and contact pages already have relevant calls to action.
+    if (pathname !== "/") {
+      setOpen(false);
+      return;
     }
-    setOpen(false);
-  }, []);
+    if (open || shownThisMount.current || readShows() > 0) return;
 
-  useEffect(() => {
-    if (open) return;
-    const timer = window.setTimeout(() => setOpen(true), waitForShow(readShows()));
+    const timer = window.setTimeout(() => {
+      if (!canShowOnHome() || shownThisMount.current || readShows() > 0) return;
+      shownThisMount.current = true;
+      try {
+        sessionStorage.setItem(SHOWS_KEY, "1");
+      } catch {
+        /* private mode: the in-memory guard still prevents repeat prompts */
+      }
+      setOpen(true);
+    }, 10_000);
     return () => window.clearTimeout(timer);
-  }, [open]);
+  }, [pathname, open]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || pathname !== "/") return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     panelRef.current?.focus();
@@ -150,20 +168,15 @@ export function ServiceIntent() {
       document.body.style.overflow = previous;
       document.removeEventListener("keydown", onKey);
     };
-  }, [open, dismiss]);
+  }, [open, dismiss, pathname]);
 
   function choose(label: string) {
-    try {
-      sessionStorage.setItem(SHOWS_KEY, String(readShows() + 1));
-    } catch {
-      /* private mode */
-    }
     const text = `Hello Teamtronix,\n\nI am interested in ${label}. I found you on the website and would like details and a quote.`;
     trackEnquiry("service_request", "service_popup");
     window.location.href = whatsappHref(text);
   }
 
-  if (!open) return null;
+  if (!open || pathname !== "/") return null;
 
   return (
     <div className="intent-overlay" role="presentation" onClick={dismiss}>
