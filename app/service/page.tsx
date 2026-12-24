@@ -18,7 +18,11 @@ const serviceFaqs = [
   {
     question: "Do you service other brands?",
     answer:
-      "Yes. Besides Teamtronix and Team Tech we service Luminous, Amaron, Microtek and Amaze UPS, inverters and batteries. Share the model when you book.",
+      "Yes. We offer service and annual maintenance contracts for UPS and inverters of other makes as well as Teamtronix and Team Tech. Share the brand, model and capacity so we can confirm the scope.",
+  },
+  {
+    question: "What does an annual maintenance contract cost?",
+    answer: "For Teamtronix products, AMC after the one-year guarantee is typically quoted at 10% of product value. For other makes, contact us for a quote based on equipment and service scope.",
   },
   {
     question: "Do you offer AMC for apartment lift UPS?",
@@ -28,7 +32,7 @@ const serviceFaqs = [
   {
     question: "Which areas do you cover?",
     answer:
-      "North Bengaluru including R.T. Nagar, Hebbal, HBR Layout, Thanisandra, Frazer Town, Pulakeshinagar and the localities linked below.",
+      "We serve customers across Bengaluru, with a focus on North Bengaluru, including R.T. Nagar, Hebbal, HBR Layout, Thanisandra, Frazer Town and Pulakeshinagar.",
   },
   {
     question: "How do I book a service visit?",
@@ -101,7 +105,9 @@ export default function ServicePage() {
       <p>
         Apartments (lift UPS), hospitals and clinics (online UPS), schools, colleges and offices enrol for scheduled
         visits instead of only calling after a failure. A typical visit covers battery health check, load test,
-        cleaning, connection inspection and a short report for your facility file.
+        cleaning, connection inspection and a short report for your facility file. We also offer AMC for UPS and
+        inverters of other makes. For Teamtronix products, AMC after the one-year guarantee is typically quoted at
+        10% of product value; contact us for the final scope and price.
       </p>
       {SITE.amcVisitFrequency ? (
         <p>Visit frequency: {SITE.amcVisitFrequency}.</p>
@@ -131,7 +137,8 @@ export default function ServicePage() {
       ) : (
         <p>
           {/* TODO(owner): set serviceResponseTime — hidden claim until set */}
-          We schedule the soonest workable visit after we understand the fault and location. Call for urgent
+          Regular business hours are 9:30 AM to 6:30 PM. We schedule the soonest workable visit after understanding
+          the fault and location, and may extend hours for emergencies subject to availability. Call for urgent
           hospital or lift cases.
         </p>
       )}
