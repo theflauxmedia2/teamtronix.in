@@ -51,7 +51,13 @@ export function classifyContactLink(href: string, page: string): EnquiryEvent | 
   try {
     const url = new URL(href);
     if (url.protocol !== "https:" || (url.hostname !== "wa.me" && url.hostname !== "api.whatsapp.com" && url.hostname !== "www.whatsapp.com" && url.hostname !== "whatsapp.com")) return null;
-    return /^\/downloads(\/|$)/.test(page) ? "datasheet_request" : "click_whatsapp";
+    // Identify the dedicated CTAs, not the general WhatsApp buttons on those pages.
+    // Inspect only the fixed message prefix locally; never put message text in analytics.
+    const message = url.searchParams.get("text") || "";
+    if (/^\/downloads(\/|$)/.test(page) && message.startsWith("Hi Teamtronix, please send the datasheet for ")) return "datasheet_request";
+    if (/^\/service(\/|$)/.test(page) && message.startsWith("Hi Teamtronix, I need a service visit.")) return "service_request";
+    if (/^\/ups-amc-bangalore(\/|$)/.test(page) && message.startsWith("Hi Teamtronix, I need UPS / inverter help in ")) return "service_request";
+    return "click_whatsapp";
   } catch {
     return null;
   }
