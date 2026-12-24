@@ -44,11 +44,10 @@ export const SITE = {
     "https://maps.google.com/maps?q=%23518%2C+19th+Cross%2C+Adi+Kabeer+Ashram+Road%2C+R.T.+Nagar%2C+Bengaluru+560032&z=16&output=embed",
   googleReviewUrl: "", // TODO(owner): "Ask for reviews" short link from the Business Profile
   openingHours: [
-    // TODO(owner): replace with real hours
     {
       days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const,
       opens: "09:30",
-      closes: "20:00",
+      closes: "18:30",
     },
   ],
   ga4Id: "G-L0DM86M4RN", // Configure in GTM only; do not load a second Google tag.
@@ -124,7 +123,7 @@ export function allServiceAreas() {
 
 /** Page SEO defaults for the homepage. */
 export const homeSeo = {
-  title: "UPS, Inverter & Lift UPS Dealer in Bangalore | Teamtronix",
+  title: "UPS, Lift UPS & Solar Solutions in Bangalore | Teamtronix",
   description:
     "UPS, inverter, lift UPS, stabilizer & solar dealer in R.T. Nagar, Bengaluru since 1994. Sales, installation & service. Call 99809 43021.",
   h1: "UPS, Inverter & Lift UPS Dealer in R.T. Nagar, Bengaluru",

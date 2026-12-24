@@ -165,7 +165,7 @@ export const productSeo: ProductSeo[] = [
       {
         question: "Do you offer AMC for online UPS?",
         answer:
-          "Yes. Teamtronix provides on-site service and a one-year guarantee, with annual maintenance contracts available afterward at an indicative 10% of product value. Confirm service scope and frequency with the team.",
+          "Yes. Teamtronix provides on-site service and a one-year guarantee, with annual maintenance contracts available afterward at an indicative 10% of product value. AMC is also available for UPS and inverters from other manufacturers. Confirm coverage, condition and visit frequency with the team.",
       },
       {
         question: "Can online UPS protect CCTV and NVR?",
@@ -179,7 +179,7 @@ export const productSeo: ProductSeo[] = [
         heading: "Commercial online UPS quotation in Bengaluru",
         paragraphs: [
           "For a new UPS or replacement at a hospital, school, factory, office or server room, tell us the equipment load, single-phase or three-phase supply, expected backup time and whether an existing battery bank needs replacement. We can recommend a rating, battery configuration and installation scope for your site.",
-          "If you already have a UPS and are looking for a battery replacement, service or AMC, share the brand, model, age of the batteries and symptoms. Request an itemised quote for product, batteries, installation and service.",
+          "Teamtronix also offers AMC for UPS and inverters from other manufacturers. If you already have a system and need battery replacement, service or AMC, share the brand, model, age of the batteries, site locality and symptoms. Request an itemised quote for the product, batteries, installation and service.",
         ],
       },
       {
@@ -439,7 +439,7 @@ export const productSeo: ProductSeo[] = [
       {
         question: "How much does rooftop solar cost in Bangalore?",
         answer:
-          "Cost depends on system capacity, panel and inverter selection, mounting and wiring, and battery storage if required. Share your electricity bill and site details for a quotation; we do not quote a generic price without those details.",
+          "As an indicative planning example, a typical 3 kVA solar project is around ₹2,70,000. Actual project value can be higher or lower depending on site requirements, system configuration, panels, inverter, mounting, wiring and battery storage. Share your electricity bill and site details for an itemised quotation.",
       },
       {
         question: "Do you handle BESCOM net metering?",
@@ -460,7 +460,7 @@ export const productSeo: ProductSeo[] = [
         id: "solar-quotation",
         heading: "Request a rooftop solar quotation",
         paragraphs: [
-          "Share your locality in Bengaluru, property type, approximate monthly electricity bill or units (kWh), roof space, and whether you require battery backup. If you know your desired system size in kW or sanctioned load, include it. We will use these details to discuss a suitable configuration and quote.",
+          "Share your locality in Bengaluru, property type, approximate monthly electricity bill or units (kWh), roof space, whether you require battery backup, and your approximate budget and purchase timeline. If you know your desired system size or sanctioned load, include it. A typical 3 kVA project is around ₹2,70,000, with the final price dependent on your site and configuration.",
           "We serve Bengaluru from R.T. Nagar, including Hebbal, HBR Layout, Thanisandra, Kalyan Nagar and nearby areas. Final equipment, installation, expected generation, savings and utility approval depend on the site and selected system; they cannot be guaranteed from a generic online price.",
         ],
       },

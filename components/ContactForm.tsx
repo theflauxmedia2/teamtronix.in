@@ -29,10 +29,13 @@ export function ContactForm() {
     const email = String(data.get("email") || "").trim();
     const product = String(data.get("product") || "");
     const message = String(data.get("message") || "").trim();
+    const locality = String(data.get("locality") || "").trim();
+    const siteType = String(data.get("siteType") || "");
+    const timeline = String(data.get("timeline") || "");
     const productLabel =
       inquiryOptions.find((option) => option.value === product)?.label ||
       brandInquiryOptions.find((option) => option.value === product)?.label ||
-      "a power solution";
+      (product === "amc" ? "UPS / Inverter AMC or Service" : "a power solution");
 
     const lines = [
       "Hello Teamtronix,",
@@ -41,8 +44,11 @@ export function ContactForm() {
       "",
       `Name: ${name}`,
       `Phone: ${phone}`,
-      `Email: ${email}`,
+      `Locality / pin code: ${locality}`,
     ];
+    if (email) lines.push(`Email: ${email}`);
+    if (siteType) lines.push(`Property / site type: ${siteType}`);
+    if (timeline) lines.push(`Purchase timeline: ${timeline}`);
     if (message) {
       lines.push("", "Requirements:", message);
     }
@@ -78,13 +84,14 @@ export function ContactForm() {
         </div>
       </div>
       <div className="form-group">
-        <label htmlFor="email">Email Address *</label>
-        <input type="email" id="email" name="email" required placeholder="you@company.com" autoComplete="email" />
+        <label htmlFor="email">Email Address (optional)</label>
+        <input type="email" id="email" name="email" placeholder="you@company.com" autoComplete="email" />
       </div>
       <div className="form-group">
-        <label htmlFor="product">Product Interest</label>
-        <select id="product" name="product" value={preset} onChange={(event) => setPreset(event.target.value)}>
+        <label htmlFor="product">Product Interest *</label>
+        <select id="product" name="product" required value={preset} onChange={(event) => setPreset(event.target.value)}>
           <option value="">Select a product category</option>
+          <option value="amc">UPS / Inverter AMC or Service (all makes)</option>
           {[...inquiryOptions, ...brandInquiryOptions].map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
@@ -92,10 +99,41 @@ export function ContactForm() {
           ))}
         </select>
       </div>
+      <div className="form-row">
+        <div className="form-group">
+          <label htmlFor="locality">Site Locality / PIN Code *</label>
+          <input type="text" id="locality" name="locality" required placeholder="e.g. Hebbal, 560024" autoComplete="address-level3" />
+        </div>
+        <div className="form-group">
+          <label htmlFor="siteType">Property / Site Type</label>
+          <select id="siteType" name="siteType" defaultValue="">
+            <option value="">Select site type (optional)</option>
+            <option value="Home / villa">Home / villa</option>
+            <option value="Apartment / association">Apartment / association</option>
+            <option value="Office / commercial">Office / commercial</option>
+            <option value="Hospital / clinic">Hospital / clinic</option>
+            <option value="School / institution">School / institution</option>
+            <option value="Factory / warehouse">Factory / warehouse</option>
+            <option value="Contractor / installer">Contractor / installer</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div className="form-group">
+        <label htmlFor="timeline">Purchase / Service Timeline</label>
+        <select id="timeline" name="timeline" defaultValue="">
+          <option value="">Select timeline (optional)</option>
+          <option value="Urgent / within a week">Urgent / within a week</option>
+          <option value="Within 30 days">Within 30 days</option>
+          <option value="Within 1–3 months">Within 1–3 months</option>
+          <option value="Gathering quotations">Gathering quotations</option>
+        </select>
+      </div>
       <div className="form-group">
         <label htmlFor="message">Your Requirements</label>
-        <textarea id="message" name="message" placeholder="Describe your power requirements, load capacity, usage scenario..." />
+        <textarea id="message" name="message" placeholder={preset === "solar" ? "Monthly electricity bill or units, roof space, backup needs, estimated budget" : preset === "elevator-ups" ? "Lift make, motor kW, floors, backup trips and approximate budget" : preset === "led" ? "Number of lights, site type and pole / wattage requirements" : preset === "amc" ? "UPS / inverter brand, model, capacity, age and service requirements" : "Load capacity, expected backup duration, approximate budget and usage"} />
       </div>
+      <p className="form-group">Your details will be prefilled in WhatsApp. Send the message there to submit your enquiry.</p>
       <button type="submit" className="form-submit" disabled={opening}>
         {opening ? (
           "Opening WhatsApp..."
