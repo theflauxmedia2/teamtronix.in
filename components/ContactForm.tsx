@@ -37,6 +37,24 @@ export function ContactForm() {
       brandInquiryOptions.find((option) => option.value === product)?.label ||
       (product === "amc" ? "UPS / Inverter AMC or Service" : "a power solution");
 
+    const digits = phone.replace(/\D/g, "");
+    const validPhone = /^\+?[\d\s().-]+$/.test(phone) && digits.length >= 10 && digits.length <= 15;
+    const invalidField = !name
+      ? { name: "name", message: "Please enter your name." }
+      : !validPhone
+        ? { name: "phone", message: "Please enter a valid phone number with area or country code if needed (10–15 digits)." }
+        : !locality
+          ? { name: "locality", message: "Please enter your site locality or PIN code." }
+          : null;
+    if (invalidField) {
+      const field = form.elements.namedItem(invalidField.name);
+      if (field instanceof HTMLInputElement) {
+        field.setCustomValidity(invalidField.message);
+        field.reportValidity();
+      }
+      return;
+    }
+
     const lines = [
       "Hello Teamtronix,",
       "",
@@ -76,11 +94,11 @@ export function ContactForm() {
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="name">Full Name *</label>
-          <input type="text" id="name" name="name" required placeholder="Your name" autoComplete="name" />
+          <input type="text" id="name" name="name" required onInput={(event) => event.currentTarget.setCustomValidity("")} placeholder="Your name" autoComplete="name" />
         </div>
         <div className="form-group">
           <label htmlFor="phone">Phone Number *</label>
-          <input type="tel" id="phone" name="phone" required placeholder="+91 99XXX XXXXX" autoComplete="tel" />
+          <input type="tel" id="phone" name="phone" required onInput={(event) => event.currentTarget.setCustomValidity("")} placeholder="+91 99XXX XXXXX" autoComplete="tel" />
         </div>
       </div>
       <div className="form-group">
@@ -102,7 +120,7 @@ export function ContactForm() {
       <div className="form-row">
         <div className="form-group">
           <label htmlFor="locality">Site Locality / PIN Code *</label>
-          <input type="text" id="locality" name="locality" required placeholder="e.g. Hebbal, 560024" autoComplete="address-level3" />
+          <input type="text" id="locality" name="locality" required onInput={(event) => event.currentTarget.setCustomValidity("")} placeholder="e.g. Hebbal, 560024" autoComplete="address-level3" />
         </div>
         <div className="form-group">
           <label htmlFor="siteType">Property / Site Type</label>
