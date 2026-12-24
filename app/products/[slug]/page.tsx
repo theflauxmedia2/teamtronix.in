@@ -65,11 +65,17 @@ export default async function ProductPage({ params }: Props) {
   const quoteUrl = `/contact/?product=${encodeURIComponent(product.inquiry)}#quote`;
   const isLift = slug === "lifton";
   const isOnline = slug === "online-ups";
+  const isSolar = slug === "solar-ongrid";
+  const isStreetLight = slug === "solar-street-lights";
   const quoteDetails = isLift
     ? "Building area, number of floors, lift capacity and required trips during a power cut"
     : isOnline
       ? "Site area, equipment to back up and required backup time"
-      : null;
+      : isSolar
+        ? "Site locality, property type, monthly electricity bill or units, roof space and battery backup requirement"
+        : isStreetLight
+          ? "Site locality, number of lights, intended application, pole height (if known) and backup requirement"
+          : null;
   const priceWa = quoteDetails
     ? whatsappHref(`Hi Teamtronix, please quote for ${product.inquiryLabel} in Bengaluru.\n${quoteDetails}: `)
     : whatsappHref(
@@ -107,13 +113,13 @@ export default async function ProductPage({ params }: Props) {
               ))}
               {quoteDetails && (
                 <p>
-                  <strong>{isLift ? "7.5 kVA Lifton UPS from ₹1,35,000" : "Online UPS sizing and installation"}</strong>
+                  <strong>{isLift ? "7.5 kVA Lifton UPS from ₹1,35,000" : isOnline ? "Online UPS sizing and installation" : isSolar ? "Rooftop solar for homes, apartments & commercial sites" : "Solar street lighting for bulk and project requirements"}</strong>
                   <br />
-                  One-year guarantee and on-site service across Bengaluru.
+                  {isLift || isOnline ? "One-year guarantee and on-site service across Bengaluru." : "Request an itemised, site-specific quotation from our R.T. Nagar team. Installation scope is confirmed per project."}
                 </p>
               )}
               <Link className="btn-primary" href={quoteUrl}>
-                {isLift ? "Get a lift UPS quote" : isOnline ? "Get an online UPS quote" : "Ask for pricing"}
+                {isLift ? "Get a lift UPS quote" : isOnline ? "Get an online UPS quote" : isSolar ? "Get a rooftop solar quote" : isStreetLight ? "Get a street light project quote" : "Ask for pricing"}
                 <ArrowIcon />
               </Link>
             </div>
@@ -203,10 +209,10 @@ export default async function ProductPage({ params }: Props) {
             ) : seo.priceFrom != null ? (
               <p>From ₹{seo.priceFrom.toLocaleString("en-IN")} — confirm today&apos;s figure on WhatsApp.</p>
             ) : (
-              <p>We do not publish list prices here. Get today&apos;s price on WhatsApp.</p>
+              <p>{isSolar || isStreetLight ? "Request a project-specific quotation based on your site and requirements." : "We do not publish list prices here. Get today’s price on WhatsApp."}</p>
             )}
             <a className="btn-primary" href={priceWa} target="_blank" rel="noopener noreferrer">
-              Get today&apos;s price on WhatsApp
+              {isSolar || isStreetLight ? "Request a project quote on WhatsApp" : "Get today’s price on WhatsApp"}
               <ArrowIcon />
             </a>
           </section>
