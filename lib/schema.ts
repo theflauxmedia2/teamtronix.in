@@ -94,12 +94,13 @@ export function organizationSchema() {
         "@type": "Offer",
         url: `${SITE.url}/products/${product.slug}/`,
         itemOffered: {
-          "@type": "Product",
-          name: product.name,
+          "@type": "Service",
+          name: `${product.name} supply and quotation`,
           description: product.summary,
           url: `${SITE.url}/products/${product.slug}/`,
           image: `${SITE.url}${product.image}`,
-          brand: { "@type": "Brand", name: "Teamtronix" },
+          provider: { "@id": BUSINESS_ID },
+          areaServed: { "@type": "City", name: "Bengaluru" },
         },
       })),
     },
@@ -154,8 +155,19 @@ export function productSchema(product: {
     };
   }
 
-  // No public list price — omit offers so Rich Results Test does not flag missing price
-  return base;
+  // Quote-only product ranges describe the supply service, not a retail offer.
+  // Never invent an offer, inventory status or customer review for rich results.
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${product.name} supply and quotation`,
+    serviceType: product.name,
+    description: product.summary,
+    image: `${SITE.url}${product.image}`,
+    provider: { "@id": BUSINESS_ID },
+    areaServed: { "@type": "City", name: "Bengaluru" },
+    url,
+  };
 }
 
 export function faqSchema(faqs: { question: string; answer: string }[]) {
