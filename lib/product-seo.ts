@@ -72,10 +72,18 @@ export const productSeo: ProductSeo[] = [
       {
         question: "Do you offer AMC for lift UPS?",
         answer:
-          "Yes. Scheduled visits check batteries, connections and operation. Ask for current visit frequency when you request a quote.",
+          "Yes. Teamtronix provides on-site service and a one-year guarantee. After the guarantee, the indicative annual maintenance contract is 10% of the product value; confirm scope, coverage and visit frequency with your quote.",
       },
     ],
     extraSections: [
+      {
+        id: "lift-quote",
+        heading: "Lifton 7.5 kVA lift UPS price and quotation",
+        paragraphs: [
+          "The 7.5 kVA Lifton UPS starts at ₹1,35,000, based on Teamtronix’s indicative pricing. A final quotation depends on lift motor rating, capacity, backup trips, battery configuration and installation. Request an itemised quotation before placing an order.",
+          "For an apartment association, facility manager or lift contractor in Bengaluru, share the building locality, lift make and model, controller nameplate, motor kW and expected backup trips to get a configuration-specific quote.",
+        ],
+      },
       {
         id: "vs-dg",
         heading: "Lift UPS vs DG set",
@@ -112,7 +120,7 @@ export const productSeo: ProductSeo[] = [
     ratings: [],
     showRatings: false, // TODO(owner): add kVA / battery options
     priceFrom: null,
-    lastModified: "2026-09-30",
+    lastModified: "2026-12-24",
   },
   {
     slug: "online-ups",
@@ -157,7 +165,7 @@ export const productSeo: ProductSeo[] = [
       {
         question: "Do you offer AMC for online UPS?",
         answer:
-          "Yes, including battery health checks and load tests for clinics, hospitals and offices.",
+          "Yes. Teamtronix provides on-site service and a one-year guarantee, with annual maintenance contracts available afterward at an indicative 10% of product value. Confirm service scope and frequency with the team.",
       },
       {
         question: "Can online UPS protect CCTV and NVR?",
@@ -166,6 +174,14 @@ export const productSeo: ProductSeo[] = [
       },
     ],
     extraSections: [
+      {
+        id: "online-ups-quote",
+        heading: "Commercial online UPS quotation in Bengaluru",
+        paragraphs: [
+          "For a new UPS or replacement at a hospital, school, factory, office or server room, tell us the equipment load, single-phase or three-phase supply, expected backup time and whether an existing battery bank needs replacement. We can recommend a rating, battery configuration and installation scope for your site.",
+          "If you already have a UPS and are looking for a battery replacement, service or AMC, share the brand, model, age of the batteries and symptoms. Request an itemised quote for product, batteries, installation and service.",
+        ],
+      },
       {
         id: "phase",
         heading: "Single phase and three phase",
@@ -177,7 +193,7 @@ export const productSeo: ProductSeo[] = [
     ratings: [],
     showRatings: false, // TODO(owner): confirm kVA range table
     priceFrom: null,
-    lastModified: "2026-09-30",
+    lastModified: "2026-12-24",
   },
   {
     slug: "offline-ups",
@@ -378,14 +394,14 @@ export const productSeo: ProductSeo[] = [
   },
   {
     slug: "solar-ongrid",
-    title: "On-Grid & Hybrid Solar Inverter in Bangalore | Teamtronix",
+    title: "Rooftop Solar & Hybrid Solar Inverters in Bangalore | Teamtronix",
     description:
-      "On-grid and hybrid solar UPS from 1 kW to 100 kW+ with lithium or lead-acid batteries, for Bengaluru homes and businesses.",
-    h1: "On-Grid & Hybrid Solar UPS in Bengaluru",
+      "Get a site-specific quote for on-grid and hybrid rooftop solar in Bengaluru. 1–100 kW+ systems for homes, apartments, offices and industrial premises.",
+    h1: "Rooftop Solar & Hybrid Solar Power Systems in Bengaluru",
     whatIs: [
       "On-grid solar ties into the distribution supply: panels generate for your loads and can export surplus through net metering where the utility allows it. When the grid is down, a pure on-grid inverter typically shuts off for safety unless the design includes backup.",
       "Hybrid solar UPS adds battery storage so essential loads can continue during a cut. Off-grid systems run independently of the utility — a different design brief. Teamtronix supplies on-grid and hybrid solar UPS from 1–10 kW single phase and 10–100 kW+ three phase, with lithium or lead-acid battery support on hybrid models.",
-      "Whether we handle BESCOM net-metering paperwork end-to-end is confirmed per project — ask when you enquire.",
+      "For rooftop solar projects, we assess the required capacity, site type and backup needs before quoting. Panel supply, mounting, installation and BESCOM net-metering paperwork are confirmed in the project scope. Ask our team in R.T. Nagar for a site-specific quotation.",
     ],
     priceDrivers: [
       "kW array size and inverter rating",
@@ -416,9 +432,37 @@ export const productSeo: ProductSeo[] = [
           "Hybrid models can support lithium or lead-acid — confirm chemistry for the inverter you choose.",
       },
       {
+        question: "Can I install rooftop solar for a factory, office or apartment?",
+        answer:
+          "Yes, Teamtronix supplies solar power systems for industrial, commercial, residential and institutional sites. We need your electricity consumption, available roof space and site details to confirm the configuration and installation scope.",
+      },
+      {
+        question: "How much does rooftop solar cost in Bangalore?",
+        answer:
+          "Cost depends on system capacity, panel and inverter selection, mounting and wiring, and battery storage if required. Share your electricity bill and site details for a quotation; we do not quote a generic price without those details.",
+      },
+      {
         question: "Do you handle BESCOM net metering?",
         answer:
           "Ask when you request a quote. Paperwork support depends on the project scope we agree.",
+      },
+    ],
+    extraSections: [
+      {
+        id: "commercial-rooftop-solar",
+        heading: "Commercial and industrial rooftop solar in Bengaluru",
+        paragraphs: [
+          "Factories, offices, hospitals, schools, warehouses and commercial complexes with substantial daytime consumption can use solar generation to offset some electricity drawn from the grid. For apartment associations, solar can support common-area loads depending on the electrical arrangement and available roof space.",
+          "The right system depends on the site’s electricity consumption, roof area and shading, sanctioned load and whether power backup is also required. Teamtronix offers 1–10 kW single-phase and 10–100 kW+ three-phase on-grid or hybrid solar UPS configurations. Ask us to confirm the suitable model and installation scope.",
+        ],
+      },
+      {
+        id: "solar-quotation",
+        heading: "Request a rooftop solar quotation",
+        paragraphs: [
+          "Share your locality in Bengaluru, property type, approximate monthly electricity bill or units (kWh), roof space, and whether you require battery backup. If you know your desired system size in kW or sanctioned load, include it. We will use these details to discuss a suitable configuration and quote.",
+          "We serve Bengaluru from R.T. Nagar, including Hebbal, HBR Layout, Thanisandra, Kalyan Nagar and nearby areas. Final equipment, installation, expected generation, savings and utility approval depend on the site and selected system; they cannot be guaranteed from a generic online price.",
+        ],
       },
     ],
     ratings: [
@@ -427,14 +471,14 @@ export const productSeo: ProductSeo[] = [
     ],
     showRatings: true,
     priceFrom: null,
-    lastModified: "2026-09-30",
+    lastModified: "2026-12-24",
   },
   {
     slug: "solar-street-lights",
-    title: "Solar Street Light Supplier in Bangalore | Teamtronix",
+    title: "Solar Street Light Supplier in Bangalore | Bulk & Project Quotes",
     description:
-      "Solar street lights for layouts, apartments, campuses and roads in Bengaluru. Dusk-to-dawn LED with separate panel and battery.",
-    h1: "Solar Street Lights in Bengaluru",
+      "Solar street lights for industrial sites, apartment layouts, campuses, parking lots and roads in Bengaluru. Request bulk supply and project pricing.",
+    h1: "Solar Street Lights for Commercial Sites & Layouts in Bengaluru",
     whatIs: [
       "Solar street lights light roads, parking lots, gardens and campuses without a grid trench to every pole. Our split (all-in-two) design keeps the solar panel as one unit and the battery with the LED lamp as another — useful for maintenance and for aiming the panel at the sun.",
       "Model-I stays at full brightness from dusk to dawn. Model-II runs full brightness for the first four hours, then a lower level until sunrise. There are no motion sensors on these models; they are built for predictable dusk-to-dawn duty.",
@@ -469,15 +513,30 @@ export const productSeo: ProductSeo[] = [
           "Model-I: full brightness dusk to dawn. Model-II: full brightness about four hours, then dimmed until sunrise.",
       },
       {
+        question: "Can I request a bulk solar street light quote?",
+        answer:
+          "Yes. Share the number of units, site location, intended application, pole requirements and expected lighting duration. Teamtronix will confirm model availability and the quotation scope for your project.",
+      },
+      {
         question: "Can you quote wattage and pole options?",
         answer:
           "Yes after we know the road width, mounting height and how many nights of autonomy you want.",
       },
     ],
+    extraSections: [
+      {
+        id: "solar-street-light-projects",
+        heading: "Solar street lighting for industrial and commercial projects",
+        paragraphs: [
+          "Solar street lights are an option for factory access roads, perimeter lighting, campus walkways, apartment layouts and open parking areas where trenching a grid connection may be impractical. Teamtronix offers split solar LED street lights with dusk-to-dawn operating profiles.",
+          "For a bulk or institutional requirement, share the site locality, estimated quantity, road or area dimensions, pole height (if known), preferred brightness and battery backup requirements. We can discuss the appropriate model and itemise product, pole and installation scope.",
+        ],
+      },
+    ],
     ratings: [],
     showRatings: false, // TODO(owner): wattage / pole / backup-night options
     priceFrom: null,
-    lastModified: "2026-09-30",
+    lastModified: "2026-12-24",
   },
 ];
 
