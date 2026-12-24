@@ -251,9 +251,9 @@ export const products: Product[] = [
     name: "Trust Embedded Solar Street Lights",
     cardTitle: "SOLAR STREET LIGHTS",
     tagline: "Illuminating paths, empowering communities",
-    kicker: "Split solar street lights, dusk to dawn",
+    kicker: "Dusk-to-dawn solar street lighting for layouts and commercial projects",
     summary:
-      "Solar street lights with a separate panel and battery, LED output, and dusk-to-dawn operation for roads, parking, gardens, and campuses.",
+      "Split LED solar street lights for apartment layouts, factory roads, commercial parking and campuses in Bengaluru. Request a bulk or project quote.",
     image: "/assets/products/solar-street-lights.png",
     poster: "/assets/posters/solar-street-lights.webp",
     posterWidth: 768,
@@ -264,7 +264,7 @@ export const products: Product[] = [
     inquiryLabel: "Solar Street Lights",
     description: [
       "These are split solar street lights, also called all-in-two lights: the solar panel is one unit, and the battery with the lamp is another.",
-      "They run without motion sensors. Model-I stays at full brightness from dusk to dawn. Model-II runs at full brightness for the first four hours, then at a lower level until sunrise.",
+      "Model-I stays at full brightness from dusk to dawn. Model-II runs at full brightness for the first four hours, then at a lower level until sunrise. These models run without motion sensors. For commercial and bulk requirements, share the site and number of lights for a quotation.",
     ],
     highlights: [
       { title: "100% solar", detail: "Clean power with no electricity bill." },
@@ -291,11 +291,11 @@ export const products: Product[] = [
   {
     slug: "solar-ongrid",
     name: "Ongrid and Hybrid Solar UPS",
-    cardTitle: "ONGRID / HYBRID",
+    cardTitle: "ROOFTOP SOLAR",
     tagline: "1 kW to 100 kW+ · Trust embedded",
-    kicker: "Generate power, send the extra to the grid",
+    kicker: "On-grid and hybrid rooftop solar for homes and businesses",
     summary:
-      "On-grid and hybrid solar UPS from 1 kW to 10 kW single phase and 10 kW to 100 kW+ three phase, with net metering and lithium or lead-acid battery support.",
+      "On-grid and hybrid rooftop solar power systems for Bengaluru homes, apartment complexes, offices and industrial sites. 1–10 kW single phase and 10–100 kW+ three phase.",
     image: "/assets/products/solar-ups.png",
     poster: "/assets/posters/solar-ongrid.webp",
     posterWidth: 682,
@@ -305,8 +305,8 @@ export const products: Product[] = [
     inquiry: "solar",
     inquiryLabel: "Ongrid / Hybrid Solar UPS",
     description: [
-      "An on-grid system ties into the local distribution supply. It generates electricity for the site and can send surplus power to the grid for compensation through net metering.",
-      "Hybrid systems add battery support so essential loads can keep running when the grid is down.",
+      "An on-grid solar system generates power for your site and can export surplus through net metering where permitted by the utility. It is suited to properties that want to offset daytime electricity consumption.",
+      "Hybrid solar systems add battery support for selected essential loads during outages, when properly sized. Ask Teamtronix for a site-specific quote for solar equipment and installation scope across Bengaluru.",
     ],
     highlights: [
       { title: "Lower bills", detail: "Use your own generation through the day." },
