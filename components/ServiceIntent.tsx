@@ -172,7 +172,7 @@ export function ServiceIntent() {
 
   function choose(label: string) {
     const text = `Hello Teamtronix,\n\nI am interested in ${label}. I found you on the website and would like details and a quote.`;
-    trackEnquiry("service_request", "service_popup");
+    trackEnquiry("click_whatsapp", "service_popup");
     window.location.href = whatsappHref(text);
   }
 
