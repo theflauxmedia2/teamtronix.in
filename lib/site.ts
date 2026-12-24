@@ -39,9 +39,9 @@ export const SITE = {
     linkedin: "https://www.linkedin.com/company/teamtronix",
   },
   geo: { lat: 0, lng: 0 }, // TODO(owner): copy from the Google Maps pin
-  googleMapsUrl: "", // TODO(owner): Google Business Profile share link
+  googleMapsUrl: "https://maps.google.com/maps?cid=7864440881084642644",
   googleMapsEmbedUrl:
-    "https://maps.google.com/maps?q=%23518%2C+19th+Cross%2C+Adi+Kabeer+Ashram+Road%2C+R.T.+Nagar%2C+Bengaluru+560032&z=16&output=embed",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3887.3014920934083!2d77.597673!3d13.016462800000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae178324ac2a0f%3A0x6d241b50521c3554!2sTeamtronix%20India%20Private%20Limited!5e0!3m2!1sen!2sin!4v1798137030580!5m2!1sen!2sin",
   googleReviewUrl: "", // TODO(owner): "Ask for reviews" short link from the Business Profile
   openingHours: [
     {

@@ -6,7 +6,14 @@ test("click classification covers every supported outbound channel", () => {
   assert.equal(classifyContactLink("tel:+919999999999", "/"), "click_call");
   assert.equal(classifyContactLink("mailto:business@example.com", "/contact/"), "click_email");
   assert.equal(classifyContactLink("https://wa.me/919999999999?text=private", "/products/online-ups/"), "click_whatsapp");
-  assert.equal(classifyContactLink("https://api.whatsapp.com/send?text=private", "/downloads/"), "datasheet_request");
+  const wa = (message) => "https://wa.me/919980943021?text=" + encodeURIComponent(message);
+  assert.equal(classifyContactLink(wa("Hi Teamtronix, please send the datasheet for Online UPS"), "/downloads/"), "datasheet_request");
+  assert.equal(classifyContactLink(wa("Hi Teamtronix, I need a service visit.\nProduct:\nModel:"), "/service/"), "service_request");
+  assert.equal(classifyContactLink(wa("Hi Teamtronix, I need UPS / inverter help in Bengaluru. Please call me back."), "/ups-amc-bangalore/"), "service_request");
+  for (const page of ["/downloads/", "/service/", "/ups-amc-bangalore/"]) {
+    assert.equal(classifyContactLink(wa("Hi Teamtronix, I am enquiring from: Teamtronix"), page), "click_whatsapp");
+  }
+  assert.equal(classifyContactLink("https://api.whatsapp.com/send?text=private", "/downloads/"), "click_whatsapp");
   assert.equal(classifyContactLink("https://wa.me.evil.example/", "/"), null);
   assert.equal(classifyContactLink("https://example.com/?url=wa.me", "/"), null);
   assert.equal(classifyContactLink("https://example.com/", "/"), null);
