@@ -11,7 +11,7 @@ import { SITE, site, whatsappHref } from "@/lib/site";
 export const metadata: Metadata = pageMeta({
   title: "Contact Teamtronix – UPS Dealer in R.T. Nagar, Bengaluru",
   description:
-    "Visit Teamtronix at Adi Kabeer Ashram Road, R.T. Nagar, Bengaluru. Call 99809 43021 / 99800 92410 or WhatsApp for a UPS quote.",
+    "Visit Teamtronix at Adi Kabeer Ashram Road, R.T. Nagar, Bengaluru. Call 99800 92410 / 99809 43021 or WhatsApp for a UPS quote.",
   path: "/contact",
 });
 

@@ -73,7 +73,7 @@ export const guides: Guide[] = [
         heading: "What to prepare for a quote",
         paragraphs: [
           "Lift make and model, motor kW, phase, floors, passenger capacity, and how many trips you want during a typical outage. A plant-room photo helps. Teamtronix sizes Lifton from those facts — we do not sell a generic “apartment kit” without them.",
-          "Ready to talk? Call +91 99809 43021 or WhatsApp from the Lifton page. Ask about AMC at the same time so batteries are checked on a schedule after installation.",
+          "Ready to talk? Call +91 99800 92410 or WhatsApp from the Lifton page. Ask about AMC at the same time so batteries are checked on a schedule after installation.",
         ],
         links: [
           { href: "/products/lifton/", label: "Get a Lifton lift UPS quote" },

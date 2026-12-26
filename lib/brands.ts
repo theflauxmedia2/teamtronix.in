@@ -24,7 +24,7 @@ export const brandPages: BrandPage[] = [
     h1: "Luminous Inverter, UPS & Battery Dealer in R.T. Nagar, Bangalore",
     title: "Luminous Inverter & Battery Dealer in Bangalore | Teamtronix",
     description:
-      "We supply and service Luminous inverters, UPS and batteries from our R.T. Nagar, Bengaluru shop. Installation and AMC. Call 99809 43021.",
+      "We supply and service Luminous inverters, UPS and batteries from our R.T. Nagar, Bengaluru shop. Installation and AMC. Call 99800 92410.",
     intro:
       "Luminous is one of the most common home-inverter and battery brands in Bengaluru flats. Alongside our own Teamtronix and Team Tech range, we supply and service Luminous inverters, home UPS and batteries from the R.T. Nagar office — sizing for your load, installing at site, and helping with later battery replacements.",
     productsSupplied: [
@@ -61,7 +61,7 @@ export const brandPages: BrandPage[] = [
     h1: "Amaron Inverter Battery Dealer in R.T. Nagar, Bangalore",
     title: "Amaron Inverter Battery Dealer in Bangalore | Teamtronix",
     description:
-      "Amaron inverter batteries supplied and installed from Teamtronix in R.T. Nagar, Bengaluru. Call 99809 43021.",
+      "Amaron inverter batteries supplied and installed from Teamtronix in R.T. Nagar, Bengaluru. Call 99800 92410.",
     intro:
       "When an inverter battery ages out, Bengaluru homes often ask for Amaron tubular or SMF options that match their existing inverter. Teamtronix supplies Amaron inverter batteries from R.T. Nagar, helps confirm Ah rating against your load, and can install at the flat or shop. We also continue to offer Team Tech batteries for customers who prefer our own range.",
     productsSupplied: [
@@ -98,7 +98,7 @@ export const brandPages: BrandPage[] = [
     h1: "Microtek Inverter & UPS Dealer in R.T. Nagar, Bangalore",
     title: "Microtek Inverter & UPS Dealer in Bangalore | Teamtronix",
     description:
-      "Supply and service for Microtek inverters and UPS from Teamtronix, R.T. Nagar, Bengaluru. Call 99809 43021.",
+      "Supply and service for Microtek inverters and UPS from Teamtronix, R.T. Nagar, Bengaluru. Call 99800 92410.",
     intro:
       "Microtek inverters and UPS are widely installed in Bengaluru homes and small offices. We supply and service Microtek systems from our R.T. Nagar shop, help with battery pairing, and can compare them with Teamtronix online/offline UPS when you are choosing a new installation rather than only replacing a battery.",
     productsSupplied: [
@@ -135,7 +135,7 @@ export const brandPages: BrandPage[] = [
     h1: "Amaze Inverter & Battery Dealer in R.T. Nagar, Bangalore",
     title: "Amaze Inverter & Battery Dealer in Bangalore | Teamtronix",
     description:
-      "Amaze inverters and batteries supplied and serviced by Teamtronix in R.T. Nagar, Bengaluru. Call 99809 43021.",
+      "Amaze inverters and batteries supplied and serviced by Teamtronix in R.T. Nagar, Bengaluru. Call 99800 92410.",
     intro:
       "Amaze is another home-inverter and battery brand we supply and service from R.T. Nagar for Bengaluru customers who already own Amaze systems or prefer that line. We help with sizing, installation and battery replacement, and we remain available for Teamtronix Lifton, online UPS and solar when your site needs more than a standard home inverter.",
     productsSupplied: [

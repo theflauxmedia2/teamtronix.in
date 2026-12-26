@@ -26,7 +26,7 @@ export const areas: AreaPage[] = [
     h1: "UPS & Inverter Dealer in R.T. Nagar, Bengaluru",
     title: "UPS & Inverter Dealer in R.T. Nagar, Bengaluru | Teamtronix",
     description:
-      "Walk-in UPS, inverter, battery and lift UPS dealer in R.T. Nagar, Bengaluru since 1994. Near VCare Hospital. Call 99809 43021.",
+      "Walk-in UPS, inverter, battery and lift UPS dealer in R.T. Nagar, Bengaluru since 1994. Near VCare Hospital. Call 99800 92410.",
     intro:
       "R.T. Nagar is our home base. From the shop on Adi Kabeer Ashram Road near VCare Hospital we supply online and home UPS, inverter batteries, Lifton lift UPS, servo stabilizers and solar systems to flats, shops, clinics and offices across the locality. Residents and facility managers can walk in for sizing advice, battery replacement, or a same-day conversation about apartment lift backup — without waiting for a distant city-wide dealer to call back.",
     nearbyLocalities: [
@@ -47,7 +47,7 @@ export const areas: AreaPage[] = [
       {
         question: "Can I walk into the Teamtronix shop in R.T. Nagar?",
         answer:
-          "Yes. Our office is at #518, 19th Cross, Adi Kabeer Ashram Road, Near VCare Hospital. Call ahead on +91 99809 43021 if you want a specific engineer available.",
+          "Yes. Our office is at #518, 19th Cross, Adi Kabeer Ashram Road, Near VCare Hospital. Call ahead on +91 99800 92410 if you want a specific engineer available.",
       },
       {
         question: "Do you deliver and install UPS in R.T. Nagar the same day?",
@@ -76,7 +76,7 @@ export const areas: AreaPage[] = [
     h1: "UPS & Inverter Dealer in Hebbal, Bangalore",
     title: "UPS & Inverter Dealer in Hebbal, Bangalore | Teamtronix",
     description:
-      "UPS, inverter and battery dealer for Hebbal, Bangalore — villas, offices and ring-road sites. Since 1994. Call 99809 43021.",
+      "UPS, inverter and battery dealer for Hebbal, Bangalore — villas, offices and ring-road sites. Since 1994. Call 99800 92410.",
     intro:
       "Hebbal sits on Bengaluru’s northern ring-road belt: independent houses, newer offices, clinics and warehouses all need clean backup when BESCOM dips. From our R.T. Nagar shop we supply home UPS, online UPS for server and clinic loads, inverter batteries and stabilizers across Hebbal and neighbouring pockets. Facility teams often call us when a site wants one vendor for supply, installation and later AMC rather than juggling multiple city dealers.",
     nearbyLocalities: [
@@ -120,7 +120,7 @@ export const areas: AreaPage[] = [
     h1: "Inverter, UPS & Battery Dealer in HBR Layout",
     title: "Inverter, UPS & Battery Dealer in HBR Layout | Teamtronix",
     description:
-      "Inverter, UPS and battery dealer for HBR Layout and Kalyan Nagar apartments. Since 1994. Call 99809 43021.",
+      "Inverter, UPS and battery dealer for HBR Layout and Kalyan Nagar apartments. Since 1994. Call 99800 92410.",
     intro:
       "HBR Layout and the Kalyan Nagar corridor are dense with mid-rise apartments and independent homes. Power cuts interrupt lifts, lighting and work-from-home setups, so residents look for a local inverter and battery partner who also understands apartment loads. Teamtronix supplies home UPS, tubular and SMF batteries, and can size systems for 2BHK and 3BHK flats after a quick load conversation — plus lift UPS when associations want to stop running a DG set only for the elevator.",
     nearbyLocalities: [
@@ -169,7 +169,7 @@ export const areas: AreaPage[] = [
     h1: "Lift UPS for Apartments in HBR Layout & Kalyan Nagar",
     title: "Lift UPS for Apartments in HBR Layout | Teamtronix",
     description:
-      "Lifton lift UPS for HBR Layout and Kalyan Nagar apartments — quieter and cleaner than a DG set for elevator backup. Call 99809 43021.",
+      "Lifton lift UPS for HBR Layout and Kalyan Nagar apartments — quieter and cleaner than a DG set for elevator backup. Call 99800 92410.",
     intro:
       "Many HBR Layout and Kalyan Nagar apartments still rely on a diesel generator just to keep one lift moving during a cut. That means fuel, noise, fumes and monthly maintenance for a load that a properly sized lift UPS can handle automatically. Lifton from Teamtronix is built for elevator motors with pure sine-wave output, so associations can offer safer egress without running a genset for every short outage.",
     nearbyLocalities: [
@@ -218,7 +218,7 @@ export const areas: AreaPage[] = [
     h1: "Inverter & UPS Dealer in Thanisandra, Bangalore",
     title: "Inverter & UPS Dealer in Thanisandra, Bangalore | Teamtronix",
     description:
-      "Inverter and UPS dealer for Thanisandra apartments and homes in Bangalore. Batteries, home UPS and lift UPS. Call 99809 43021.",
+      "Inverter and UPS dealer for Thanisandra apartments and homes in Bangalore. Batteries, home UPS and lift UPS. Call 99800 92410.",
     intro:
       "Thanisandra has grown into a corridor of new apartment towers and gated communities where residents expect backup for lights, fans, work-from-home setups and, critically, the lift. From R.T. Nagar we supply home UPS, inverter batteries and can coordinate Lifton lift UPS for associations who want automatic elevator backup without diesel. Site managers often prefer one North Bengaluru team for supply, installation and later service visits.",
     nearbyLocalities: ["Hegde Nagar", "Nagawara", "Jakkur", "Rachenahalli"],
@@ -257,7 +257,7 @@ export const areas: AreaPage[] = [
     h1: "Lift UPS for Apartments in Thanisandra",
     title: "Lift UPS for Apartments in Thanisandra | Teamtronix",
     description:
-      "Lifton lift UPS for Thanisandra apartment towers — automatic elevator backup without diesel fumes. Call 99809 43021.",
+      "Lifton lift UPS for Thanisandra apartment towers — automatic elevator backup without diesel fumes. Call 99800 92410.",
     intro:
       "Thanisandra’s newer towers often have one or two passenger lifts that must keep working when the grid fails — for elderly residents, stretchers and evening arrivals. Running a DG set only for the lift is expensive and noisy; a Lifton lift UPS gives automatic changeover and pure sine-wave power suited to modern lift drives. We survey the motor rating, floors and expected trips, then propose a battery bank that matches how the association actually uses the lift during outages.",
     nearbyLocalities: ["Hegde Nagar", "Jakkur", "Nagawara", "Rachenahalli"],
@@ -296,7 +296,7 @@ export const areas: AreaPage[] = [
     h1: "UPS & Inverter Dealer for Frazer Town & Pulakeshinagar",
     title: "UPS & Inverter Dealer for Frazer Town | Teamtronix",
     description:
-      "UPS, inverter and stabilizer supply for Frazer Town and Pulakeshinagar from our R.T. Nagar shop. Since 1994. Call 99809 43021.",
+      "UPS, inverter and stabilizer supply for Frazer Town and Pulakeshinagar from our R.T. Nagar shop. Since 1994. Call 99800 92410.",
     intro:
       "Frazer Town and Pulakeshinagar have older independent homes, shops and clinics that feel every voltage swing and evening cut. Many residents still need a straightforward home inverter, battery replacement or a servo stabilizer for ACs and fridges — not a complex industrial package. Teamtronix serves these localities from our R.T. Nagar office: we do not claim a staffed Frazer Town counter unless the owner confirms one, but we deliver, install and service across the area regularly.",
     nearbyLocalities: [
@@ -340,7 +340,7 @@ export const areas: AreaPage[] = [
     h1: "UPS & Inverter Dealer in Ganganagar & Sanjay Nagar",
     title: "UPS & Inverter Dealer in Ganganagar & Sanjay Nagar | Teamtronix",
     description:
-      "Nearby UPS and inverter dealer for Ganganagar and Sanjay Nagar from R.T. Nagar. Batteries, home UPS, service. Call 99809 43021.",
+      "Nearby UPS and inverter dealer for Ganganagar and Sanjay Nagar from R.T. Nagar. Batteries, home UPS, service. Call 99800 92410.",
     intro:
       "Ganganagar and Sanjay Nagar sit next door to our R.T. Nagar base, so residents and small offices often prefer a dealer they can reach the same afternoon. We supply home UPS, batteries, online UPS for clinic or CCTV loads, and stabilizers when the mains is restless. Being local means quicker site surveys and easier follow-up service without booking a south-city vendor.",
     nearbyLocalities: ["Sanjay Nagar", "R.T. Nagar", "Bhoopasandra"],
@@ -379,7 +379,7 @@ export const areas: AreaPage[] = [
     h1: "Online UPS for Hospitals & Clinics in Bengaluru",
     title: "Online UPS for Hospitals & Clinics in Bengaluru | Teamtronix",
     description:
-      "Double-conversion online UPS for hospitals, clinics and labs in Bengaluru. Sizing, installation and AMC. Call 99809 43021.",
+      "Double-conversion online UPS for hospitals, clinics and labs in Bengaluru. Sizing, installation and AMC. Call 99800 92410.",
     intro:
       "Diagnostic labs, OPDs and nursing homes cannot afford a transfer gap when the mains fails. Online UPS continuously double-converts power so imaging gear, analysers, servers and theatre-adjacent loads see a clean supply. Teamtronix has supplied hospitals and diagnostic centres in Bengaluru — including names already listed among our clients — and we size single-phase or three-phase systems after a site load study rather than selling a generic box.",
     nearbyLocalities: [
@@ -429,7 +429,7 @@ export const areas: AreaPage[] = [
     h1: "UPS & Lift UPS AMC for Apartments, Hospitals & Schools",
     title: "UPS & Lift UPS AMC for Apartments & Hospitals | Teamtronix",
     description:
-      "Annual maintenance for UPS and lift UPS across North Bengaluru apartments, hospitals and schools. Call 99809 43021.",
+      "Annual maintenance for UPS and lift UPS across North Bengaluru apartments, hospitals and schools. Call 99800 92410.",
     intro:
       "A UPS or Lifton installation only stays reliable if batteries, connections and load behaviour are checked on a schedule. Teamtronix offers AMC for apartment lift UPS, hospital and clinic online UPS, and office or school systems across North Bengaluru. Visits typically cover battery health, a load check, cleaning, terminal inspection and a short report so facility managers have a paper trail — exact visit frequency is confirmed when you enrol.",
     nearbyLocalities: [
