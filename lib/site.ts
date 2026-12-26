@@ -20,18 +20,18 @@ export const SITE = {
     country: "IN",
   },
   phones: {
-    primary: "+91 99809 43021",
-    secondary: "+91 99800 92410",
+    primary: "+91 99800 92410",
+    secondary: "+91 99809 43021",
   },
   phoneE164: {
-    primary: "+919980943021",
-    secondary: "+919980092410",
+    primary: "+919980092410",
+    secondary: "+919980943021",
   },
   whatsapp: {
-    primary: "https://wa.me/919980943021",
-    secondary: "https://wa.me/919980092410",
+    primary: "https://wa.me/919980092410",
+    secondary: "https://wa.me/919980943021",
   },
-  whatsappNumber: "919980943021",
+  whatsappNumber: "919980092410",
   emails: ["akram@teamtronix.in", "afroze@teamtronix.in"] as const,
   social: {
     instagram: "https://www.instagram.com/teamtronixindia/",
@@ -125,7 +125,7 @@ export function allServiceAreas() {
 export const homeSeo = {
   title: "UPS, Lift UPS & Solar Solutions in Bangalore | Teamtronix",
   description:
-    "UPS, inverter, lift UPS, stabilizer & solar dealer in R.T. Nagar, Bengaluru since 1994. Sales, installation & service. Call 99809 43021.",
+    "UPS, inverter, lift UPS, stabilizer & solar dealer in R.T. Nagar, Bengaluru since 1994. Sales, installation & service. Call 99800 92410.",
   h1: "UPS, Inverter & Lift UPS Dealer in R.T. Nagar, Bengaluru",
 } as const;
 
