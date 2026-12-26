@@ -3272,10 +3272,6 @@ section[id],
         grid-template-columns: 1fr;
     }
 
-    .sheet-poster {
-        order: -1;
-    }
-
     .sheet-copy h1,
     .catalog-hero h1,
     .sheet-kicker,
