@@ -429,7 +429,11 @@ export default async function ProductPage({ params }: Props) {
               <p>{site.address.line}</p>
             </div>
             <div className="sheet-phones">
-              <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>
+              {site.phones.map((phone) => (
+                <a key={phone.tel} href={`tel:${phone.tel}`}>
+                  {phone.display}
+                </a>
+              ))}
             </div>
             <Link className="btn-primary" href={ad ? "#quote" : quoteUrl}>
               Request a quote

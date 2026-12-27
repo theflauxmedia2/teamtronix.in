@@ -21,15 +21,15 @@ export const SITE = {
   },
   phones: {
     primary: "+91 99800 92410",
-    secondary: "+91 99809 43021",
+    secondary: "+91 90195 23374",
   },
   phoneE164: {
     primary: "+919980092410",
-    secondary: "+919980943021",
+    secondary: "+919019523374",
   },
   whatsapp: {
     primary: "https://wa.me/919980092410",
-    secondary: "https://wa.me/919980943021",
+    secondary: "https://wa.me/919019523374",
   },
   whatsappNumber: "919980092410",
   emails: ["akram@teamtronix.in", "afroze@teamtronix.in"] as const,
