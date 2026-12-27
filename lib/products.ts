@@ -28,6 +28,8 @@ export type Product = {
   specs: ProductPoint[];
   applications: string[];
   closing: string;
+  /** Set on products we advertise: shows a short, contact-first page with the long text folded. */
+  ad?: { intro: string; facts: string[]; image: string; imageWidth: number; imageHeight: number };
 };
 
 export const inquiryOptions = [
@@ -126,7 +128,7 @@ export const products: Product[] = [
     name: "Trust Embedded Lifton UPS",
     cardTitle: "LIFTON UPS",
     tagline: "Elevator backup · Say goodbye to gensets",
-    kicker: "The most affordable Lift UPS for home and work",
+    kicker: "Keep your lift running during a power cut",
     summary:
       "Lift UPS for residential, commercial, and industrial elevators. Fully automatic backup that is more economical than a diesel generator, with pure sine-wave output.",
     image: "/assets/products/lifton.png",
@@ -164,6 +166,13 @@ export const products: Product[] = [
     ],
     applications: ["Residential buildings", "Commercial complexes", "Industrial units", "Offices and workspaces"],
     closing: "Powering reliability. Elevating safety.",
+    ad: {
+      intro: "Lifton is a UPS for lifts. This elevator UPS takes over automatically when the power fails, with no diesel generator to start.",
+      facts: ["7.5 kVA from ₹1,35,000", "One-year guarantee", "On-site service across Bengaluru"],
+      image: "/assets/products/lifton-ad.webp",
+      imageWidth: 282,
+      imageHeight: 313,
+    },
   },
   {
     slug: "inverter-batteries",
@@ -328,6 +337,13 @@ export const products: Product[] = [
     ],
     applications: ["Homes", "Offices", "Industries", "Shops", "Hospitals", "Educational institutions"],
     closing: "Trust embedded. Power assured.",
+    ad: {
+      intro: "Use solar power from your own roof to cut what you draw from the grid. Add batteries if you also need backup.",
+      facts: ["1 kW to 100 kW+ systems", "Typical 3 kVA project around ₹2,70,000", "For apartments, schools, hospitals, industries and homes"],
+      image: "/assets/products/solar-ups-ad.webp",
+      imageWidth: 454,
+      imageHeight: 278,
+    },
   },
 ];
 
