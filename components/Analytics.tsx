@@ -121,14 +121,13 @@ export function Analytics() {
   if (!showPreferences) return null;
   return (
     <aside className="tracking-preferences" aria-label="Website privacy preferences">
-      <p><strong>Privacy preferences</strong></p>
-      <p>Choose whether we may measure website usage and advertising performance. Essential website features work without tracking.</p>
+      <p>
+        May we use cookies to measure visits and ads? <a href="/privacy/">Privacy policy</a>
+      </p>
       <div className="tracking-preferences__actions">
-        <button type="button" onClick={() => choose("essential")}>Essential only</button>
-        <button type="button" onClick={() => choose("analytics")}>Allow analytics</button>
-        <button type="button" onClick={() => choose("all")}>Allow analytics &amp; ads</button>
+        <button type="button" onClick={() => choose("essential")}>No thanks</button>
+        <button type="button" onClick={() => choose("all")}>OK</button>
       </div>
-      <a href="/privacy/">Privacy policy</a>
     </aside>
   );
 }

@@ -1,13 +1,15 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { preload } from "react-dom";
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { ContactForm } from "@/components/ContactForm";
 import { ArrowIcon, CheckIcon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
-import { getProduct, products } from "@/lib/products";
+import { getProduct, products, type Product } from "@/lib/products";
 import { getProductSeo } from "@/lib/product-seo";
 import { brandPages } from "@/lib/brands";
 import { breadcrumbSchema, faqSchema, productSchema } from "@/lib/schema";
@@ -24,6 +26,73 @@ const installations = [
   { product: "solar-street-lights", file: "solar-light-installation.webp", width: 1200, height: 1600,
     caption: "Pole-mounted solar panel and outdoor light" },
 ];
+
+/** A page section; on advertised products it folds behind its heading. The text stays in the HTML for search. */
+function Block({ id, heading, fold, children }: { id: string; heading: ReactNode; fold: boolean; children: ReactNode }) {
+  if (fold) {
+    return (
+      <details className="sheet-fold">
+        <summary>
+          <h2 id={id}>{heading}</h2>
+        </summary>
+        <div className="sheet-fold-body">{children}</div>
+      </details>
+    );
+  }
+  return (
+    <section className="sheet-seo-block" aria-labelledby={id}>
+      <h2 id={id}>{heading}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Features({ fold, product }: { fold: boolean; product: Product }) {
+  const content = (
+    <>
+      <div className="sheet-split">
+        <section className="sheet-why" aria-labelledby="why-heading">
+          <h2 id="why-heading">Why this range</h2>
+          <ul>
+            {product.reasons.map((reason) => (
+              <li key={reason}>
+                <CheckIcon />
+                <span>{reason}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="sheet-specs" aria-labelledby="spec-heading">
+          <h2 id="spec-heading">What you get</h2>
+          <ul>
+            {product.specs.map((spec) => (
+              <li key={spec.title}>
+                <strong>{spec.title}</strong>
+                <span>{spec.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section className="sheet-use" aria-labelledby="use-heading">
+        <h2 id="use-heading">Ideal for</h2>
+        <ul>
+          {product.applications.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+  return fold ? (
+    <Block id="features-heading" heading="Features and where it is used" fold>
+      {content}
+    </Block>
+  ) : (
+    content
+  );
+}
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -55,12 +124,18 @@ export default async function ProductPage({ params }: Props) {
   const others = products.filter((item) => item.slug !== product.slug).slice(0, 3);
   const posterSrcSet = `${product.posterCard} 480w, ${product.poster} ${product.posterWidth}w`;
   const posterSizes = "(max-width: 860px) 92vw, 520px";
-  preload(product.poster, {
-    as: "image",
-    fetchPriority: "high",
-    imageSrcSet: posterSrcSet,
-    imageSizes: posterSizes,
-  });
+  const { ad } = product;
+  const fold = Boolean(ad);
+  if (ad) {
+    preload(ad.image, { as: "image", fetchPriority: "high" });
+  } else {
+    preload(product.poster, {
+      as: "image",
+      fetchPriority: "high",
+      imageSrcSet: posterSrcSet,
+      imageSizes: posterSizes,
+    });
+  }
 
   const quoteUrl = `/contact/?product=${encodeURIComponent(product.inquiry)}#quote`;
   const isLift = slug === "lifton";
@@ -81,6 +156,9 @@ export default async function ProductPage({ params }: Props) {
     : whatsappHref(
         `Hi Teamtronix, please share today's price for ${product.inquiryLabel} in Bangalore.`,
       );
+  const adviceWa = whatsappHref(
+    `Hi Teamtronix, I would like a free consultation about ${product.inquiryLabel} in Bengaluru.`,
+  );
   const relatedBrands = brandPages.filter((b) => seo.relatedBrandSlugs?.includes(b.slug));
 
   return (
@@ -103,39 +181,74 @@ export default async function ProductPage({ params }: Props) {
               { label: product.name },
             ]}
           />
-          <header className="sheet-hero">
-            <div className="sheet-copy">
-              <p className="sheet-brand">Teamtronix</p>
-              <h1>{seo.h1}</h1>
-              <p className="sheet-kicker">{product.kicker}</p>
-              {product.description.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              {quoteDetails && (
-                <p>
-                  <strong>{isLift ? "7.5 kVA Lifton UPS from ₹1,35,000" : isOnline ? "Online UPS sizing and installation" : isSolar ? "Rooftop solar for homes, apartments & commercial sites" : "Solar street lighting for bulk and project requirements"}</strong>
-                  <br />
-                  {isLift || isOnline ? "One-year guarantee and on-site service across Bengaluru." : "Request an itemised, site-specific quotation from our R.T. Nagar team. Installation scope is confirmed per project."}
-                </p>
-              )}
-              <Link className="btn-primary" href={quoteUrl}>
-                {isLift ? "Get a lift UPS quote" : isOnline ? "Get an online UPS quote" : isSolar ? "Get a rooftop solar quote" : isStreetLight ? "Get a street light project quote" : "Ask for pricing"}
-                <ArrowIcon />
-              </Link>
-            </div>
-            <figure className="sheet-poster">
+          {ad ? (
+            <header className="sheet-hero sheet-hero--ad">
               <img
-                src={product.poster}
-                srcSet={posterSrcSet}
-                sizes={posterSizes}
-                width={product.posterWidth}
-                height={product.posterHeight}
+                className="sheet-ad-image"
+                src={ad.image}
+                width={ad.imageWidth}
+                height={ad.imageHeight}
                 alt={product.imageAlt}
                 fetchPriority="high"
                 decoding="async"
               />
-            </figure>
-          </header>
+              <div className="sheet-copy">
+                <h1>{seo.h1}</h1>
+                <p>{ad.intro}</p>
+                <p className="sheet-offer">Free consultation: just call or WhatsApp</p>
+                <ul className="sheet-facts">
+                  {ad.facts.map((fact) => (
+                    <li key={fact}>
+                      <CheckIcon />
+                      <span>{fact}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="sheet-actions">
+                  <a className="btn-primary" href={`tel:${site.phones[0].tel}`}>
+                    Call {site.phones[0].display}
+                  </a>
+                  <a className="btn-primary sheet-wa" href={adviceWa} target="_blank" rel="noopener noreferrer">
+                    WhatsApp us
+                  </a>
+                </div>
+              </div>
+            </header>
+          ) : (
+            <header className="sheet-hero">
+              <div className="sheet-copy">
+                <p className="sheet-brand">Teamtronix</p>
+                <h1>{seo.h1}</h1>
+                <p className="sheet-kicker">{product.kicker}</p>
+                {product.description.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                {quoteDetails && (
+                  <p>
+                    <strong>{isLift ? "7.5 kVA Lifton UPS from ₹1,35,000" : isOnline ? "Online UPS sizing and installation" : isSolar ? "Rooftop solar for homes, apartments & commercial sites" : "Solar street lighting for bulk and project requirements"}</strong>
+                    <br />
+                    {isLift || isOnline ? "One-year guarantee and on-site service across Bengaluru." : "Request an itemised, site-specific quotation from our R.T. Nagar team. Installation scope is confirmed per project."}
+                  </p>
+                )}
+                <Link className="btn-primary" href={quoteUrl}>
+                  {isLift ? "Get a lift UPS quote" : isOnline ? "Get an online UPS quote" : isSolar ? "Get a rooftop solar quote" : isStreetLight ? "Get a street light project quote" : "Ask for pricing"}
+                  <ArrowIcon />
+                </Link>
+              </div>
+              <figure className="sheet-poster">
+                <img
+                  src={product.poster}
+                  srcSet={posterSrcSet}
+                  sizes={posterSizes}
+                  width={product.posterWidth}
+                  height={product.posterHeight}
+                  alt={product.imageAlt}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </figure>
+            </header>
+          )}
 
           <ul className="sheet-highlights">
             {product.highlights.map((item) => (
@@ -145,6 +258,13 @@ export default async function ProductPage({ params }: Props) {
               </li>
             ))}
           </ul>
+
+          {ad && (
+            <section className="sheet-quote" id="quote" aria-labelledby="quote-heading">
+              <h2 id="quote-heading">Or send us your details on WhatsApp</h2>
+              <ContactForm product={product.inquiry} />
+            </section>
+          )}
 
           {installation && (
             <section className="sheet-seo-block" aria-labelledby="installation-photo">
@@ -163,15 +283,13 @@ export default async function ProductPage({ params }: Props) {
             </section>
           )}
 
-          <section className="sheet-seo-block" aria-labelledby="what-is-heading">
-            <h2 id="what-is-heading">What is a {product.inquiryLabel} and who needs it</h2>
+          <Block id="what-is-heading" heading={<>What is a {product.inquiryLabel} and who needs it</>} fold={fold}>
             {seo.whatIs.map((paragraph) => (
               <p key={paragraph.slice(0, 48)}>{paragraph}</p>
             ))}
-          </section>
+          </Block>
 
-          <section className="sheet-seo-block" aria-labelledby="ratings-heading">
-            <h2 id="ratings-heading">Available ratings</h2>
+          <Block id="ratings-heading" heading={<>Available ratings</>} fold={fold}>
             {seo.showRatings && seo.ratings.length > 0 ? (
               <table className="seo-table">
                 <tbody>
@@ -191,10 +309,9 @@ export default async function ProductPage({ params }: Props) {
                 )}
               </p>
             )}
-          </section>
+          </Block>
 
-          <section className="sheet-seo-block" aria-labelledby="price-heading">
-            <h2 id="price-heading">{product.inquiryLabel} price in Bangalore</h2>
+          <Block id="price-heading" heading={<>{product.inquiryLabel} price in Bangalore</>} fold={fold}>
             <p>Price depends on:</p>
             <ul>
               {seo.priceDrivers.map((driver) => (
@@ -215,11 +332,10 @@ export default async function ProductPage({ params }: Props) {
               {isSolar || isStreetLight ? "Request a project quote on WhatsApp" : "Get today’s price on WhatsApp"}
               <ArrowIcon />
             </a>
-          </section>
+          </Block>
 
           {seo.extraSections?.map((section) => (
-            <section key={section.id} className="sheet-seo-block" aria-labelledby={section.id}>
-              <h2 id={section.id}>{section.heading}</h2>
+            <Block key={section.id} id={section.id} heading={section.heading} fold={fold}>
               {section.paragraphs?.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)}>{paragraph}</p>
               ))}
@@ -247,11 +363,10 @@ export default async function ProductPage({ params }: Props) {
                   </table>
                 </div>
               ) : null}
-            </section>
+            </Block>
           ))}
 
-          <section className="sheet-seo-block" aria-labelledby="areas-install-heading">
-            <h2 id="areas-install-heading">Where we install in Bengaluru</h2>
+          <Block id="areas-install-heading" heading={<>Where we install in Bengaluru</>} fold={fold}>
             <p>
               Our R.T. Nagar team serves all of Bengaluru, with a focus on North Bengaluru.
             </p>
@@ -262,31 +377,28 @@ export default async function ProductPage({ params }: Props) {
                 </li>
               ))}
             </ul>
-          </section>
+          </Block>
 
-          <section className="sheet-seo-block" aria-labelledby="install-service-heading">
-            <h2 id="install-service-heading">Installation &amp; after-sales service</h2>
+          <Block id="install-service-heading" heading={<>Installation &amp; after-sales service</>} fold={fold}>
             <p>
               Site survey, load calculation, wiring, commissioning and later breakdown or AMC support are handled by
               our Bengaluru team. Details on the <Link href="/service/">service and AMC page</Link>.
             </p>
-          </section>
+          </Block>
 
           {quoteDetails && (
-            <section className="sheet-seo-block" aria-labelledby="coverage-heading">
-              <h2 id="coverage-heading">What happens after the first year?</h2>
+            <Block id="coverage-heading" heading={<>What happens after the first year?</>} fold={fold}>
               <p>
                 After the one-year guarantee, you can opt for an annual maintenance contract
                 at 10% of the product value. Ask our team about on-site coverage and exclusions
                 for your installation.
               </p>
               <Link href="/ups-amc-bangalore/">Explore UPS maintenance in Bengaluru</Link>
-            </section>
+            </Block>
           )}
 
           {relatedBrands.length > 0 ? (
-            <section className="sheet-seo-block" aria-labelledby="related-brands-heading">
-              <h2 id="related-brands-heading">Related brands</h2>
+            <Block id="related-brands-heading" heading={<>Related brands</>} fold={fold}>
               <p>We also supply and service:</p>
               <ul>
                 {relatedBrands.map((brand) => (
@@ -295,52 +407,19 @@ export default async function ProductPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            </section>
+            </Block>
           ) : null}
 
-          <div className="sheet-split">
-            <section className="sheet-why" aria-labelledby="why-heading">
-              <h2 id="why-heading">Why this range</h2>
-              <ul>
-                {product.reasons.map((reason) => (
-                  <li key={reason}>
-                    <CheckIcon />
-                    <span>{reason}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section className="sheet-specs" aria-labelledby="spec-heading">
-              <h2 id="spec-heading">What you get</h2>
-              <ul>
-                {product.specs.map((spec) => (
-                  <li key={spec.title}>
-                    <strong>{spec.title}</strong>
-                    <span>{spec.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </div>
+          <Features fold={fold} product={product} />
 
-          <section className="sheet-use" aria-labelledby="use-heading">
-            <h2 id="use-heading">Ideal for</h2>
-            <ul>
-              {product.applications.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="sheet-seo-block" aria-labelledby="product-faq-heading">
-            <h2 id="product-faq-heading">FAQs</h2>
+          <Block id="product-faq-heading" heading={<>FAQs</>} fold={fold}>
             {seo.faqs.map((faq) => (
               <div key={faq.question}>
                 <h3>{faq.question}</h3>
                 <p>{faq.answer}</p>
               </div>
             ))}
-          </section>
+          </Block>
 
           <p className="sheet-closing">{product.closing}</p>
 
@@ -350,13 +429,9 @@ export default async function ProductPage({ params }: Props) {
               <p>{site.address.line}</p>
             </div>
             <div className="sheet-phones">
-              {site.phones.map((phone) => (
-                <a key={phone.tel} href={`tel:${phone.tel}`}>
-                  {phone.display}
-                </a>
-              ))}
+              <a href={`tel:${site.phones[0].tel}`}>{site.phones[0].display}</a>
             </div>
-            <Link className="btn-primary" href={quoteUrl}>
+            <Link className="btn-primary" href={ad ? "#quote" : quoteUrl}>
               Request a quote
               <ArrowIcon />
             </Link>
@@ -364,28 +439,30 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </article>
 
-      <section className="sheet-more">
-        <div className="container">
-          <h2>More from the range</h2>
-          <ul>
-            {others.map((item) => (
-              <li key={item.slug}>
-                <Link href={`/products/${item.slug}/`}>
-                  <img
-                    src={item.posterCard}
-                    alt={item.name}
-                    width={480}
-                    height={680}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span>{item.name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {!ad && (
+        <section className="sheet-more">
+          <div className="container">
+            <h2>More from the range</h2>
+            <ul>
+              {others.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/products/${item.slug}/`}>
+                    <img
+                      src={item.posterCard}
+                      alt={item.name}
+                      width={480}
+                      height={680}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>{item.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

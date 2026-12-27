@@ -3818,20 +3818,23 @@ section[id],
 .tracking-preferences {
   position: fixed;
   z-index: 4000;
-  right: 16px;
+  left: 16px;
   bottom: 16px;
   width: min(420px, calc(100vw - 32px));
-  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
   background: #fff;
   color: #181818;
   border: 1px solid #d4d4d4;
   border-radius: 12px;
   box-shadow: 0 8px 36px #0003;
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.35;
 }
-.tracking-preferences p { margin: 0 0 10px; }
-.tracking-preferences__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.tracking-preferences p { margin: 0; flex: 1; }
+.tracking-preferences__actions { display: flex; gap: 6px; }
 .tracking-preferences button {
   border: 1px solid #555;
   border-radius: 6px;
@@ -3839,6 +3842,8 @@ section[id],
   color: #181818;
   font: inherit;
   padding: 7px 10px;
+  min-height: 40px;
+  white-space: nowrap;
   cursor: pointer;
 }
 .tracking-preferences button:focus-visible,
@@ -3847,3 +3852,37 @@ section[id],
 .tracking-preferences a { color: #9b1126; text-decoration: underline; }
 .tracking-preferences-link { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; }
 @media (max-width: 768px) { .tracking-preferences { bottom: 76px; } }
+
+/* Keep the scroll button clear of the mobile Call / WhatsApp bar. */
+@media (max-width: 767px) { .scroll-top { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+
+/* Contact-first layout for advertised products. */
+.sheet-hero--ad { grid-template-columns: 0.8fr 1.2fr; }
+.sheet-ad-image { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+.sheet-facts { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.45rem; }
+.sheet-facts li { display: flex; align-items: flex-start; gap: 0.55rem; font-weight: 600; color: var(--text-primary); }
+.sheet-facts svg { width: 20px; height: 20px; flex: none; color: #e31837; }
+.sheet-copy .sheet-offer { font-weight: 700; font-size: 1.1rem; color: #e31837; }
+[data-theme="dark"] .sheet-copy .sheet-offer { color: #ff6b80; }
+.sheet-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+/* White on this green is 5.2:1; WhatsApp's brighter green fails contrast. */
+.sheet-actions a.sheet-wa { background: #0b7a3e; }
+.sheet-quote { max-width: 640px; margin: 2rem 0; padding: 1.5rem; background: var(--bg-secondary); scroll-margin-top: 6rem; }
+.sheet-quote h2 { font-size: 1.35rem; margin-bottom: 1rem; }
+.sheet-fold { border-top: 1px solid var(--border, #ddd); }
+.sheet-fold summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; cursor: pointer; list-style: none; }
+.sheet-fold summary::-webkit-details-marker { display: none; }
+.sheet-fold summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: #e31837; }
+.sheet-fold[open] summary::after { content: "\2212"; }
+.sheet-fold summary h2 { font-size: 1.1rem; margin: 0; color: var(--text-primary); }
+.sheet-fold-body { padding-bottom: 1.25rem; }
+.sheet-fold-body h3 { font-size: 1.05rem; margin: 1rem 0 0.35rem; }
+.form-more { margin-bottom: 1.5rem; }
+.form-more summary { cursor: pointer; font-weight: 600; margin-bottom: 1rem; }
+@media (max-width: 860px) {
+  .sheet-hero--ad { grid-template-columns: 1fr; gap: 1rem; }
+  .sheet-ad-image { width: auto; max-width: 100%; height: 170px; }
+  .sheet-hero--ad h1 { font-size: 2.4rem; }
+}
+/* The fixed Call / WhatsApp bar already does this job on phones. */
+@media (max-width: 767px) { .sheet-actions { display: none; } }
